@@ -1,0 +1,57 @@
+# G1 100m inference recording with distance overlay
+task: Isaac-Velocity-Flat-G1-Standard-DistanceEndurance-v0
+checkpoint: /workspace/projects/g1_spherical_feet/checkpoints/g1_standard_distance_endurance/2026-06-07_03-08-18_standard_distance_endurance_from_scratch/model_1499.pt
+output_video: /workspace/g1_100m_fastest_model_5499_20260607/videos/comparison_100m/standard_g1_model_1499_100m_overlay_best_env.mp4
+distance_csv: /workspace/g1_100m_fastest_model_5499_20260607/logs/comparison_100m/standard_g1_model_1499_best_env_distance.csv
+num_envs: 8
+seed: 42
+command_speed: 1.4
+max_steps: 900
+video_step_dt: 0.02
+video_fps: 50.0
+base_velocity_debug_vis: False
+{
+  "all_env_trace_csv": "/workspace/g1_100m_fastest_model_5499_20260607/logs/comparison_100m/standard_g1_model_1499_all_env_distance.csv",
+  "checkpoint": "/workspace/projects/g1_spherical_feet/checkpoints/g1_standard_distance_endurance/2026-06-07_03-08-18_standard_distance_endurance_from_scratch/model_1499.pt",
+  "command_debug_visualizers_disabled": true,
+  "command_speed": 1.4,
+  "distance_csv": "/workspace/g1_100m_fastest_model_5499_20260607/logs/comparison_100m/standard_g1_model_1499_best_env_distance.csv",
+  "dry_run": null,
+  "env_id": 6,
+  "fallback_used": false,
+  "final_trace_sim_time_s": 18.0,
+  "num_envs": 8,
+  "output_video": "/workspace/g1_100m_fastest_model_5499_20260607/videos/comparison_100m/standard_g1_model_1499_100m_overlay_best_env.mp4",
+  "render_stride": 1,
+  "seed": 42,
+  "step_dt": 0.02,
+  "steps_to_100m": 770,
+  "success": true,
+  "target_distance_m": 100.0,
+  "task": "Isaac-Velocity-Flat-G1-Standard-DistanceEndurance-v0",
+  "time_to_100m_s": 15.4,
+  "video_duration_s": 17.98,
+  "video_fps": 50.0,
+  "video_frame_count": 899,
+  "video_run_max_distances": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+  ],
+  "video_run_reached_times": [
+    15.88,
+    15.66,
+    16.22,
+    15.98,
+    16.18,
+    15.66,
+    15.4,
+    15.76
+  ],
+  "video_trace_time_delta_s": 0.019999999999999574
+}

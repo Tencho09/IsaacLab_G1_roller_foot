@@ -1,0 +1,16 @@
+# G1 100m inference recording with distance overlay
+task: Isaac-Velocity-Flat-G1-Standard-DistanceEndurance-v0
+checkpoint: /workspace/projects/g1_spherical_feet/checkpoints/g1_standard_distance_endurance/2026-06-07_03-08-18_standard_distance_endurance_from_scratch/model_1499.pt
+output_video: /workspace/g1_100m_fastest_model_5499_20260607/videos/comparison_100m/standard_g1_model_1499_100m_overlay.mp4
+distance_csv: /workspace/g1_100m_fastest_model_5499_20260607/logs/comparison_100m/standard_g1_model_1499_100m_distance.csv
+command_speed: 1.0
+follow_camera: side
+video_length: 900
+step=0 distance_m=0.000 speed_mps=0.003
+step=120 distance_m=4.618 speed_mps=1.961
+step=300 distance_m=23.230 speed_mps=4.034
+step=600 distance_m=65.938 speed_mps=4.512
+step=815 distance_m=100.000 speed_mps=3.334
+step=899 distance_m=100.000 speed_mps=0.000
+max_forward_displacement: 100.000000
+reached_step: 815

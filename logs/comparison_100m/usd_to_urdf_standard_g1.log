@@ -1,0 +1,5 @@
+# USD to URDF conversion attempt: standard G1
+input_usd: /workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/g1_minimal_source.usd
+output_urdf: /workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/G1_standard_g1_minimal.urdf
+result: FAIL
+reason: No existing USD-to-URDF converter script/tool was found in /workspace/projects/g1_spherical_feet, package, or IsaacLab. Per instruction, URDF was not handwritten or fabricated.

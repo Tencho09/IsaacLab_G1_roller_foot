@@ -1,0 +1,42 @@
+[
+  {
+    "checkpoint": "/workspace/g1_100m_fastest_model_5499_20260607/models/model_5499.pt",
+    "command_debug_visualizers_disabled": true,
+    "corrected_overlay_time": 11.1,
+    "duration_check_ok": true,
+    "duration_delta_s": 0.019999999999999574,
+    "env_id": 1,
+    "fallback_used": false,
+    "final_trace_sim_time_s": 18.0,
+    "known_eval_time": "batch_min=11.10; known_mean=12.19",
+    "notes": "Batch-like num_envs=8 seed=42 command_speed=1.4; video regenerated at 1/env.step_dt = 50fps so MP4 duration matches sim trace; base_velocity command visualizers disabled; fallback unused.",
+    "previous_overlay_time": 18.97,
+    "robot": "fixed_roller_g1",
+    "steps_to_100m": 555,
+    "success": true,
+    "video_duration_s": 17.98,
+    "video_fps": 50.0,
+    "video_frame_count": 899,
+    "video_path": "/workspace/g1_100m_fastest_model_5499_20260607/videos/comparison_100m/fixed_roller_model_5499_100m_overlay_best_env.mp4"
+  },
+  {
+    "checkpoint": "/workspace/projects/g1_spherical_feet/checkpoints/g1_standard_distance_endurance/2026-06-07_03-08-18_standard_distance_endurance_from_scratch/model_1499.pt",
+    "command_debug_visualizers_disabled": true,
+    "corrected_overlay_time": 15.4,
+    "duration_check_ok": true,
+    "duration_delta_s": 0.019999999999999574,
+    "env_id": 6,
+    "fallback_used": false,
+    "final_trace_sim_time_s": 18.0,
+    "known_eval_time": "known_mean=15.84",
+    "notes": "Batch-like num_envs=8 seed=42 command_speed=1.4; video regenerated at 1/env.step_dt = 50fps so MP4 duration matches sim trace; base_velocity command visualizers disabled; fallback unused.",
+    "previous_overlay_time": 27.2,
+    "robot": "standard_g1",
+    "steps_to_100m": 770,
+    "success": true,
+    "video_duration_s": 17.98,
+    "video_fps": 50.0,
+    "video_frame_count": 899,
+    "video_path": "/workspace/g1_100m_fastest_model_5499_20260607/videos/comparison_100m/standard_g1_model_1499_100m_overlay_best_env.mp4"
+  }
+]

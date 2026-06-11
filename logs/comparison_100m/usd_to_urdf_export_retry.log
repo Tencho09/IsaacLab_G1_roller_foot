@@ -1,0 +1,115 @@
+USD to URDF export retry
+started_at=2026-06-11T03:15:22.401989+00:00
+repo_root=/workspace/g1_100m_fastest_model_5499_20260607
+OMNI_KIT_ACCEPT_EULA=YES
+OMNI_KIT_ALLOW_ROOT=1
+NVIDIA_VISIBLE_DEVICES=all
+NVIDIA_DRIVER_CAPABILITIES=all
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /workspace/IsaacLab/apps/isaaclab.python.headless.kit
+[38;5;2m[INFO] [UsdToUrdf.0] - Converted USD to URDF.
+    Input file: /workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/G1_spherical_feet.usd
+    Output file: /tmp/g1_urdf_export_retry/fixed_roller_g1/00_g1_default_body_order/fixed_roller_g1.urdf[0m
+[38;5;2m[INFO] [UsdToUrdf.8] - Converted USD to URDF.
+    Input file: /workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/g1_minimal_source.usd
+    Output file: /tmp/g1_urdf_export_retry/standard_g1/00_g1_default_body_order/standard_g1.urdf[0m
+
+Plain export result summary
+extension=isaacsim.asset.exporter.urdf enabled=True
+all_success=False
+usd_edited=False training_run=False inference_run=False video_generated=False fallback_used=False item_task_created=False
+standard_isaaclab_g1_minimal_cfg_usd_path=https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/Unitree/G1/g1_minimal.usd
+
+[fixed_roller_g1]
+success=False
+input_usd=/workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/G1_spherical_feet.usd
+final_urdf_path=/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/fixed_roller_g1/fixed_roller_g1.urdf
+final_mesh_dir=/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/fixed_roller_g1/meshes
+attempts=8
+failure_reason=All root candidates failed validation: URDF did not contain both links and joints. | Cannot build a subtree for the root node 'pelvis' because node
+'left_hip_pitch_joint' has more than one 'to-neighbors':
+['pelvis', 'left_hip_pitch_link'].
+What this means is that the kinematics of the USD cannot be coerced into a
+tree structure. Usually this happens when a link is connected to more than
+one joint. To resolve this issue remove nodes and/or edges in the transform
+graph, thus breaking the kinematic loops. For example, removing all but one
+of the notes listed above will resolve the issue.
+Reviewing the Graphviz image of the full transform graph is helpful in
+deciding what nodes and/or edges to remove. The Graphviz image of the full
+transform graph can be generated with the `usd_to_graphviz` command | Cannot build a subtree for the root node 'pelvis' because node
+'left_hip_pitch_joint' has more than one 'to-neighbors':
+['pelvis', 'left_hip_pitch_link'].
+What this means is that the kinematics of the USD cannot be coerced into a
+tree structure. Usually this happens when a link is connected to more than
+one joint. To resolve this issue remove nodes and/or edges in the transform
+graph, thus breaking the kinematic loops. For example, removing all but one
+of the notes listed above will resolve the issue.
+Reviewing the Graphviz image of the full transform graph is helpful in
+deciding what nodes and/or edges to remove. The Graphviz image of the full
+transform graph can be generated with the `usd_to_graphviz` command | Cannot build a subtree for the root node 'pelvis' because node
+'left_hip_pitch_joint' has more than one 'to-neighbors':
+['pelvis', 'left_hip_pitch_link'].
+What this means is that the kinematics of the USD cannot be coerced into a
+tree structure. Usually this happens when a link is connected to more than
+one joint. To resolve this issue remove nodes and/or edges in the transform
+graph, thus breaking the kinematic loops. For example, removing all but one
+of the notes listed above will resolve the issue.
+Reviewing the Graphviz image of the full transform graph is helpful in
+deciding what nodes and/or edges to remove. The Graphviz image of the full
+transform graph can be generated with the `usd_to_graphviz` command | The 'left_hip_pitch_joint''s joint transforms are not consistent.
+global___joint_via_parent:
+[[ 0.76603895 -0.         -0.64279415  0.03512589]
+ [ 0.          1.         -0.          0.12890001]
+ [ 0.64279415  0.          0.76603895 -0.19920628]
+ [ 0.          0.          0.          1.        ]]
+global___joint_via_child:
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.
+global___joint_via_parent:
+[[ 0.76603895 -0.         -0.64279415  0.03512589]
+ [ 0.          1.         -0.          0.12890001]
+ [ 0.64279415  0.          0.76603895 -0.19920628]
+ [ 0.          0.          0.          1.        ]]
+global___joint_via_child:
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.
+global___joint_via_parent:
+[[ 0.76603895 -0.         -0.64279415  0.03512589]
+ [ 0.          1.         -0.          0.12890001]
+ [ 0.64279415  0.          0.76603895 -0.19920628]
+ [ 0.          0.          0.          1.        ]]
+global___joint_via_child:
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.
+global___joint_via_parent:
+[[ 0.76603895 -0.         -0.64279415  0.03512589]
+ [ 0.          1.         -0.          0.12890001]
+ [ 0.64279415  0.          0.76603895 -0.19920628]
+ [ 0.          0.          0.          1.        ]]
+global___joint_via_child:
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]]
+attempt_0: root=/g1 body_order=default_body_order success=False reason=URDF did not contain both links and joints.
+attempt_1: root=/g1/pelvis body_order=default_body_order success=False reason=Cannot build a subtree for the root node 'pelvis' because node
+attempt_2: root=pelvis body_order=default_body_order success=False reason=Cannot build a subtree for the root node 'pelvis' because node
+attempt_3: root=None body_order=default_body_order success=False reason=Cannot build a subtree for the root node 'pelvis' because node
+attempt_4: root=/g1 body_order=all_joints_parent_link_is_body_1 success=False reason=The 'left_hip_pitch_joint''s joint transforms are not consistent.
+attempt_5: root=/g1/pelvis body_order=all_joints_parent_link_is_body_1 success=False reason=The 'left_hip_pitch_joint''s joint transforms are not consistent.
+attempt_6: root=pelvis body_order=all_joints_parent_link_is_body_1 success=False reason=The 'left_hip_pitch_joint''s joint transforms are not consistent.
+attempt_7: root=None body_order=all_joints_parent_link_is_body_1 success=False reason=The 'left_hip_pitch_joint''s joint transforms are not consistent.
+
+[standard_g1]
+success=True
+input_usd=/workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/g1_minimal_source.usd
+final_urdf_path=/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/standard_g1/standard_g1.urdf
+final_mesh_dir=/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/standard_g1/meshes
+selected_root=/g1 selected_body_order_option=default_body_order
+links=44 joints=43 mesh_refs=49 mesh_files=89 missing_mesh_refs=0

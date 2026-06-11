@@ -1,0 +1,19 @@
+[package]
+version = "0.1.0"
+title = "G1 Spherical Feet"
+description = "Local Isaac Lab tasks and assets for a Unitree G1 spherical-feet variant."
+readme = "README.md"
+category = "robotics"
+keywords = ["robotics", "rl", "isaaclab", "unitree", "g1"]
+
+[dependencies]
+"isaaclab" = {}
+"isaaclab_tasks" = {}
+"isaaclab_assets" = {}
+"isaaclab_rl" = {}
+
+[core]
+reloadable = false
+
+[[python.module]]
+name = "g1_spherical_feet"

@@ -1,0 +1,291 @@
+{
+  "started_at": "2026-06-11T03:17:11.253442+00:00",
+  "extension": "isaacsim.asset.exporter.urdf",
+  "extension_enabled": true,
+  "inputs": {
+    "fixed_roller_requested": "/workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/G1_spherical_feet.usd",
+    "standard_local_source": "/workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/g1_minimal_source.usd",
+    "standard_isaaclab_g1_minimal_cfg_usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/Unitree/G1/g1_minimal.usd",
+    "nucleus_asset_root_dir": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1",
+    "isaaclab_nucleus_dir": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab",
+    "standard_resolved_input_usd": "/workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/g1_minimal_source.usd",
+    "standard_resolution_note": "Used the local g1_minimal_source.usd copy that is packaged beside the fixed-roller USD. IsaacLab G1_MINIMAL_CFG path is recorded above when importable."
+  },
+  "exports": {
+    "fixed_roller_g1": {
+      "label": "fixed_roller_g1",
+      "input_usd": "/workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/G1_spherical_feet.usd",
+      "final_urdf_path": "/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/fixed_roller_g1/fixed_roller_g1.urdf",
+      "final_mesh_dir": "/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/fixed_roller_g1/meshes",
+      "started_at": "2026-06-11T03:17:35.090113+00:00",
+      "success": false,
+      "attempts": [
+        {
+          "root": "/g1",
+          "body_order_option": "default_body_order",
+          "parent_link_is_body_1_count": 0,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/00_g1_default_body_order/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/00_g1_default_body_order/meshes",
+          "success": false,
+          "validation": {
+            "urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/00_g1_default_body_order/fixed_roller_g1.urdf",
+            "mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/00_g1_default_body_order/meshes",
+            "urdf_exists": true,
+            "mesh_dir_exists": false,
+            "xml_valid": true,
+            "robot_name": "G1_spherical_feet",
+            "link_count": 1,
+            "joint_count": 0,
+            "mesh_reference_count": 0,
+            "mesh_file_count": 0,
+            "mesh_references_missing": [],
+            "success": false,
+            "failure_reason": "URDF did not contain both links and joints."
+          },
+          "failure_reason": "URDF did not contain both links and joints."
+        },
+        {
+          "root": "/g1/pelvis",
+          "body_order_option": "default_body_order",
+          "parent_link_is_body_1_count": 0,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/01_g1__pelvis_default_body_order/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/01_g1__pelvis_default_body_order/meshes",
+          "success": false,
+          "failure_reason": "Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 244, in export_one\n    converter = UsdToUrdf(\n                ^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/to_urdf.py\", line 103, in __init__\n    reduce_to_urdf(\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph_tools.py\", line 148, in reduce_to_urdf\n    trim_to_subtree_root(graph, root_node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph_tools.py\", line 526, in trim_to_subtree_root\n    subtree_nodes = graph.get_subtree_nodes(root_node)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 903, in get_subtree_nodes\n    _loop_depth_first(root_node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 901, in _loop_depth_first\n    _loop_depth_first(node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 897, in _loop_depth_first\n    raise RuntimeError(msg)\nRuntimeError: Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command\n"
+        },
+        {
+          "root": "pelvis",
+          "body_order_option": "default_body_order",
+          "parent_link_is_body_1_count": 0,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/02_pelvis_default_body_order/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/02_pelvis_default_body_order/meshes",
+          "success": false,
+          "failure_reason": "Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 244, in export_one\n    converter = UsdToUrdf(\n                ^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/to_urdf.py\", line 103, in __init__\n    reduce_to_urdf(\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph_tools.py\", line 148, in reduce_to_urdf\n    trim_to_subtree_root(graph, root_node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph_tools.py\", line 526, in trim_to_subtree_root\n    subtree_nodes = graph.get_subtree_nodes(root_node)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 903, in get_subtree_nodes\n    _loop_depth_first(root_node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 901, in _loop_depth_first\n    _loop_depth_first(node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 897, in _loop_depth_first\n    raise RuntimeError(msg)\nRuntimeError: Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command\n"
+        },
+        {
+          "root": null,
+          "body_order_option": "default_body_order",
+          "parent_link_is_body_1_count": 0,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/03_stage_default_default_body_order/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/03_stage_default_default_body_order/meshes",
+          "success": false,
+          "failure_reason": "Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 244, in export_one\n    converter = UsdToUrdf(\n                ^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/to_urdf.py\", line 103, in __init__\n    reduce_to_urdf(\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph_tools.py\", line 145, in reduce_to_urdf\n    trim_to_largest_subtree(graph)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph_tools.py\", line 398, in trim_to_largest_subtree\n    subtree_nodes = graph.get_subtree_nodes(root_node)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 903, in get_subtree_nodes\n    _loop_depth_first(root_node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 901, in _loop_depth_first\n    _loop_depth_first(node)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 897, in _loop_depth_first\n    raise RuntimeError(msg)\nRuntimeError: Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command\n"
+        },
+        {
+          "root": "/g1",
+          "body_order_option": "all_joints_parent_link_is_body_1",
+          "parent_link_is_body_1_count": 43,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/04_g1_all_joints_parent_link_is_body_1/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/04_g1_all_joints_parent_link_is_body_1/meshes",
+          "success": false,
+          "failure_reason": "The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 244, in export_one\n    converter = UsdToUrdf(\n                ^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/to_urdf.py\", line 80, in __init__\n    self._graph = TransformGraph.init_from_stage(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 356, in init_from_stage\n    transform_graph._build_transform_graph()\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 688, in _build_transform_graph\n    self._update_joint_node(prim)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 816, in _update_joint_node\n    raise ValueError(msg)\nValueError: The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]\n"
+        },
+        {
+          "root": "/g1/pelvis",
+          "body_order_option": "all_joints_parent_link_is_body_1",
+          "parent_link_is_body_1_count": 43,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/05_g1__pelvis_all_joints_parent_link_is_body_1/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/05_g1__pelvis_all_joints_parent_link_is_body_1/meshes",
+          "success": false,
+          "failure_reason": "The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 244, in export_one\n    converter = UsdToUrdf(\n                ^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/to_urdf.py\", line 80, in __init__\n    self._graph = TransformGraph.init_from_stage(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 356, in init_from_stage\n    transform_graph._build_transform_graph()\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 688, in _build_transform_graph\n    self._update_joint_node(prim)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 816, in _update_joint_node\n    raise ValueError(msg)\nValueError: The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]\n"
+        },
+        {
+          "root": "pelvis",
+          "body_order_option": "all_joints_parent_link_is_body_1",
+          "parent_link_is_body_1_count": 43,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/06_pelvis_all_joints_parent_link_is_body_1/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/06_pelvis_all_joints_parent_link_is_body_1/meshes",
+          "success": false,
+          "failure_reason": "The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 244, in export_one\n    converter = UsdToUrdf(\n                ^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/to_urdf.py\", line 80, in __init__\n    self._graph = TransformGraph.init_from_stage(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 356, in init_from_stage\n    transform_graph._build_transform_graph()\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 688, in _build_transform_graph\n    self._update_joint_node(prim)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 816, in _update_joint_node\n    raise ValueError(msg)\nValueError: The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]\n"
+        },
+        {
+          "root": null,
+          "body_order_option": "all_joints_parent_link_is_body_1",
+          "parent_link_is_body_1_count": 43,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/07_stage_default_all_joints_parent_link_is_body_1/fixed_roller_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/07_stage_default_all_joints_parent_link_is_body_1/meshes",
+          "success": false,
+          "failure_reason": "The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 244, in export_one\n    converter = UsdToUrdf(\n                ^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/to_urdf.py\", line 80, in __init__\n    self._graph = TransformGraph.init_from_stage(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 356, in init_from_stage\n    transform_graph._build_transform_graph()\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 688, in _build_transform_graph\n    self._update_joint_node(prim)\n  File \"/workspace/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.exporter.urdf/pip_prebundle/nvidia/srl/from_usd/transform_graph.py\", line 816, in _update_joint_node\n    raise ValueError(msg)\nValueError: The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]\n"
+        }
+      ],
+      "input_usd_sha256": "7a4a8265fde8fc8bd750503d225c162a8ca925f1064c6df4661e180f8d7f2929",
+      "stage_info": {
+        "default_prim": "/g1",
+        "root_prims": [
+          "/physicsScene",
+          "/g1"
+        ],
+        "articulation_roots": [
+          "/g1/pelvis"
+        ],
+        "rigid_body_count": 44,
+        "rigid_body_examples": [
+          "/g1/pelvis",
+          "/g1/left_hip_pitch_link",
+          "/g1/left_hip_roll_link",
+          "/g1/left_hip_yaw_link",
+          "/g1/left_knee_link",
+          "/g1/left_ankle_pitch_link",
+          "/g1/left_ankle_roll_link",
+          "/g1/pelvis_contour_link",
+          "/g1/right_hip_pitch_link",
+          "/g1/right_hip_roll_link",
+          "/g1/right_hip_yaw_link",
+          "/g1/right_knee_link"
+        ]
+      },
+      "joint_name_count": 43,
+      "joint_name_examples": [
+        "left_hip_pitch_joint",
+        "pelvis_contour_joint",
+        "right_hip_pitch_joint",
+        "torso_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint",
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint"
+      ],
+      "temporary_validation": {
+        "urdf_path": "/tmp/g1_urdf_export_retry/fixed_roller_g1/00_g1_default_body_order/fixed_roller_g1.urdf",
+        "mesh_dir": "/tmp/g1_urdf_export_retry/fixed_roller_g1/00_g1_default_body_order/meshes",
+        "urdf_exists": true,
+        "mesh_dir_exists": false,
+        "xml_valid": true,
+        "robot_name": "G1_spherical_feet",
+        "link_count": 1,
+        "joint_count": 0,
+        "mesh_reference_count": 0,
+        "mesh_file_count": 0,
+        "mesh_references_missing": [],
+        "success": false,
+        "failure_reason": "URDF did not contain both links and joints."
+      },
+      "completed_at": "2026-06-11T03:17:39.900289+00:00",
+      "failure_reason": "All root candidates failed validation: URDF did not contain both links and joints. | Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command | Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command | Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/g1_100m_fastest_model_5499_20260607/scripts/export_usd_to_urdf_retry.py\", line 276, in export_one\n    raise RuntimeError(\"All root candidates failed validation: \" + \" | \".join(reasons))\nRuntimeError: All root candidates failed validation: URDF did not contain both links and joints. | Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command | Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command | Cannot build a subtree for the root node 'pelvis' because node\n'left_hip_pitch_joint' has more than one 'to-neighbors':\n['pelvis', 'left_hip_pitch_link'].\nWhat this means is that the kinematics of the USD cannot be coerced into a\ntree structure. Usually this happens when a link is connected to more than\none joint. To resolve this issue remove nodes and/or edges in the transform\ngraph, thus breaking the kinematic loops. For example, removing all but one\nof the notes listed above will resolve the issue.\nReviewing the Graphviz image of the full transform graph is helpful in\ndeciding what nodes and/or edges to remove. The Graphviz image of the full\ntransform graph can be generated with the `usd_to_graphviz` command | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]] | The 'left_hip_pitch_joint''s joint transforms are not consistent.\nglobal___joint_via_parent:\n[[ 0.76603895 -0.         -0.64279415  0.03512589]\n [ 0.          1.         -0.          0.12890001]\n [ 0.64279415  0.          0.76603895 -0.19920628]\n [ 0.          0.          0.          1.        ]]\nglobal___joint_via_child:\n[[1. 0. 0. 0.]\n [0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]\n"
+    },
+    "standard_g1": {
+      "label": "standard_g1",
+      "input_usd": "/workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/g1_minimal_source.usd",
+      "final_urdf_path": "/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/standard_g1/standard_g1.urdf",
+      "final_mesh_dir": "/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/standard_g1/meshes",
+      "started_at": "2026-06-11T03:17:39.902204+00:00",
+      "success": true,
+      "attempts": [
+        {
+          "root": "/g1",
+          "body_order_option": "default_body_order",
+          "parent_link_is_body_1_count": 0,
+          "temporary_urdf_path": "/tmp/g1_urdf_export_retry/standard_g1/00_g1_default_body_order/standard_g1.urdf",
+          "temporary_mesh_dir": "/tmp/g1_urdf_export_retry/standard_g1/00_g1_default_body_order/meshes",
+          "success": true,
+          "validation": {
+            "urdf_path": "/tmp/g1_urdf_export_retry/standard_g1/00_g1_default_body_order/standard_g1.urdf",
+            "mesh_dir": "/tmp/g1_urdf_export_retry/standard_g1/00_g1_default_body_order/meshes",
+            "urdf_exists": true,
+            "mesh_dir_exists": true,
+            "xml_valid": true,
+            "robot_name": "g1_minimal_source",
+            "link_count": 44,
+            "joint_count": 43,
+            "mesh_reference_count": 49,
+            "mesh_file_count": 89,
+            "mesh_references_missing": [],
+            "success": true
+          }
+        }
+      ],
+      "input_usd_sha256": "4f5e0600f24bed04d4c45b3921b6f3d7b6205463b0b1ac051cf2883dd3aaee67",
+      "stage_info": {
+        "default_prim": "/g1",
+        "root_prims": [
+          "/physicsScene",
+          "/g1"
+        ],
+        "articulation_roots": [
+          "/g1/pelvis"
+        ],
+        "rigid_body_count": 44,
+        "rigid_body_examples": [
+          "/g1/pelvis",
+          "/g1/left_hip_pitch_link",
+          "/g1/left_hip_roll_link",
+          "/g1/left_hip_yaw_link",
+          "/g1/left_knee_link",
+          "/g1/left_ankle_pitch_link",
+          "/g1/left_ankle_roll_link",
+          "/g1/pelvis_contour_link",
+          "/g1/right_hip_pitch_link",
+          "/g1/right_hip_roll_link",
+          "/g1/right_hip_yaw_link",
+          "/g1/right_knee_link"
+        ]
+      },
+      "joint_name_count": 43,
+      "joint_name_examples": [
+        "left_hip_pitch_joint",
+        "pelvis_contour_joint",
+        "right_hip_pitch_joint",
+        "torso_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint",
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint"
+      ],
+      "selected_root": "/g1",
+      "selected_body_order_option": "default_body_order",
+      "temporary_validation": {
+        "urdf_path": "/tmp/g1_urdf_export_retry/standard_g1/00_g1_default_body_order/standard_g1.urdf",
+        "mesh_dir": "/tmp/g1_urdf_export_retry/standard_g1/00_g1_default_body_order/meshes",
+        "urdf_exists": true,
+        "mesh_dir_exists": true,
+        "xml_valid": true,
+        "robot_name": "g1_minimal_source",
+        "link_count": 44,
+        "joint_count": 43,
+        "mesh_reference_count": 49,
+        "mesh_file_count": 89,
+        "mesh_references_missing": [],
+        "success": true
+      },
+      "final_validation": {
+        "urdf_path": "/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/standard_g1/standard_g1.urdf",
+        "mesh_dir": "/workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/standard_g1/meshes",
+        "urdf_exists": true,
+        "mesh_dir_exists": true,
+        "xml_valid": true,
+        "robot_name": "g1_minimal_source",
+        "link_count": 44,
+        "joint_count": 43,
+        "mesh_reference_count": 49,
+        "mesh_file_count": 89,
+        "mesh_references_missing": [],
+        "success": true
+      },
+      "completed_at": "2026-06-11T03:17:55.278687+00:00"
+    }
+  },
+  "usd_edited": false,
+  "training_run": false,
+  "inference_run": false,
+  "video_generated": false,
+  "fallback_used": false,
+  "item_task_created": false,
+  "completed_at": "2026-06-11T03:17:55.279987+00:00",
+  "all_success": false
+}

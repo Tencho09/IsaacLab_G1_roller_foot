@@ -1,0 +1,5 @@
+# USD to URDF conversion attempt: fixed roller
+input_usd: /workspace/g1_100m_fastest_model_5499_20260607/assets/G1_spherical_feet/G1_spherical_feet.usd
+output_urdf: /workspace/g1_100m_fastest_model_5499_20260607/assets/urdf/G1_spherical_feet_fixed_roller.urdf
+result: FAIL
+reason: No existing USD-to-URDF converter script/tool was found in /workspace/projects/g1_spherical_feet, package, or IsaacLab. Per instruction, URDF was not handwritten or fabricated.

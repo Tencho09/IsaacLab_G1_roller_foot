@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: g1_spherical_feet
+Version: 0.1.0
+Summary: Local Isaac Lab tasks and assets for a Unitree G1 spherical-feet variant.
+Keywords: robotics,rl,isaaclab,unitree,g1
+Requires-Python: >=3.10
+Dynamic: keywords
+Dynamic: requires-python
+Dynamic: summary

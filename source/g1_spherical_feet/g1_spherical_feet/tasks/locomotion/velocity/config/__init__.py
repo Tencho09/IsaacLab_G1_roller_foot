@@ -1,0 +1,1 @@
+"""Velocity task config registrations."""

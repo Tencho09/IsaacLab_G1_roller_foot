@@ -1,0 +1,16 @@
+# G1 100m inference recording with distance overlay
+task: Isaac-Velocity-Flat-G1-FixedRoller-DistanceEndurance-v0
+checkpoint: /workspace/g1_100m_fastest_model_5499_20260607/models/model_5499.pt
+output_video: /workspace/g1_100m_fastest_model_5499_20260607/videos/comparison_100m/fixed_roller_model_5499_100m_overlay.mp4
+distance_csv: /workspace/g1_100m_fastest_model_5499_20260607/logs/comparison_100m/fixed_roller_model_5499_100m_distance.csv
+command_speed: 1.0
+follow_camera: side
+video_length: 900
+step=0 distance_m=0.002 speed_mps=0.047
+step=120 distance_m=10.407 speed_mps=4.300
+step=300 distance_m=43.723 speed_mps=6.461
+step=568 distance_m=100.000 speed_mps=3.676
+step=600 distance_m=100.000 speed_mps=0.000
+step=899 distance_m=100.000 speed_mps=0.000
+max_forward_displacement: 100.000000
+reached_step: 568
